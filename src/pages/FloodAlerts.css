@@ -1,0 +1,140 @@
+.flood-alerts-page {
+  padding: 30px;
+}
+
+.alerts-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 25px;
+}
+
+.alerts-heading h1 {
+  color: #292d39;
+  font-size: 27px;
+}
+
+.alerts-heading p {
+  color: #858995;
+  margin-top: 8px;
+}
+
+.alert-count {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #fff0ed;
+  color: #d66f65;
+  padding: 11px 16px;
+  border-radius: 10px;
+}
+
+.alerts-search {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: white;
+  padding: 15px;
+  border-radius: 12px;
+  margin-bottom: 22px;
+  color: #858995;
+}
+
+.alerts-search input {
+  border: none;
+  outline: none;
+  width: 100%;
+  font-size: 14px;
+}
+
+.flood-alert-card {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  background: white;
+  padding: 22px;
+  border-radius: 13px;
+  margin-bottom: 14px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.035);
+}
+
+.alert-icon {
+  padding: 13px;
+  border-radius: 11px;
+}
+
+.alert-icon.high {
+  background: #fff0ed;
+  color: #dc7167;
+}
+
+.alert-icon.medium {
+  background: #fff5e5;
+  color: #d99a38;
+}
+
+.alert-icon.low {
+  background: #eaf5ee;
+  color: #469b72;
+}
+
+.alert-information {
+  flex: 1;
+}
+
+.alert-information h3 {
+  color: #292d39;
+  font-size: 15px;
+  margin-bottom: 8px;
+}
+
+.alert-information p,
+.alert-information small {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #858995;
+  margin-bottom: 6px;
+}
+
+.alert-level {
+  padding: 8px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.alert-level.high {
+  background: #fff0ed;
+  color: #dc7167;
+}
+
+.alert-level.medium {
+  background: #fff5e5;
+  color: #d99a38;
+}
+
+.alert-level.low {
+  background: #eaf5ee;
+  color: #469b72;
+}
+
+.no-alerts {
+  background: white;
+  padding: 35px;
+  text-align: center;
+  color: #858995;
+  border-radius: 12px;
+}
+
+@media (max-width: 600px) {
+  .alerts-heading {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  .flood-alert-card {
+    flex-wrap: wrap;
+  }
+}
