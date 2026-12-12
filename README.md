@@ -77,7 +77,10 @@ The application provides an interactive dashboard with a user-friendly interface
 ### Step 1: Clone the Repository
 
 ```bash
-git clone <your-repository-url>
+git clone https://github.com/eshasaleem09/FloodLens.git
+cd FloodLens/frontend
+npm install
+npm run dev
 ```
 
 ### Step 2: Navigate to Frontend
