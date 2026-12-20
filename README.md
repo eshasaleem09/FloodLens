@@ -1,39 +1,48 @@
-# FloodLens – Urban Flood Monitoring System
+# FloodLens — Urban Flood Monitoring & Community-Based Early Warning System
 
-## About the Project
+FloodLens is a web-based Urban Flood Monitoring and Community-Based Early Warning System designed to help communities report flood incidents, monitor flood-related information, and manage emergency reports.
 
-FloodLens is an Urban Flood Monitoring and Community-Based Early Warning System designed to help communities monitor flood conditions, view flood alerts, access weather updates, and report flood-related incidents.
-
-The application provides an interactive dashboard with a user-friendly interface for monitoring flood-prone areas and managing community reports.
+The application provides an interactive dashboard with authentication, role-based access, report management, and user administration.
 
 ## Technologies Used
 
+### Frontend
 - React.js
 - Vite
 - JavaScript
 - Redux Toolkit
 - React Redux
 - React Router DOM
+- Axios
 - CSS3
 - Bootstrap
 - Lucide React
 - Recharts
 
+### Backend
+- Node.js
+- Express.js
+- PostgreSQL
+- Sequelize ORM
+- JWT Authentication
+- bcryptjs
+
 ## Main Features
 
 ### 1. Dashboard
-- Overview of flood monitoring activities.
+- Flood monitoring overview.
 - Flood alert statistics.
 - Monitored locations.
 - Recent flood alerts.
+- Community report statistics.
 
-### 2. Authentication
-- User registration.
-- Login and logout.
-- Forgot password functionality.
-- Form validation.
+### 2. Authentication & Authorization
+- User registration and login.
+- Logout functionality.
+- JWT-based authentication.
 - Protected routes.
 - Role-based access control.
+- Persistent login sessions.
 
 ### 3. Live Monitoring
 - Flood monitoring overview.
@@ -47,7 +56,7 @@ The application provides an interactive dashboard with a user-friendly interface
 - View alert severity.
 
 ### 5. Weather Updates
-- Weather information for different cities.
+- Weather information interface.
 - Search functionality.
 
 ### 6. Community Reports
@@ -55,47 +64,90 @@ The application provides an interactive dashboard with a user-friendly interface
 - Add location and description.
 - Select severity level.
 - View submitted reports.
+- Backend integration with PostgreSQL.
 
 ### 7. Reports & History
 - View report history.
-- Filter reports by status.
-- Search reports.
+- Search and filter reports.
+- Update report information.
+- Manage report status according to user permissions.
+- Delete reports.
 - Export reports as CSV.
 
 ### 8. Profile & Settings
+- View account information.
 - Update personal information.
 - Manage notification preferences.
-- View account information.
+
+### 9. User Management (Administrator)
+- View registered users.
+- Search users.
+- Change user roles.
+- Activate and deactivate accounts.
+- Delete eligible users.
+- Protect administrator accounts.
+
+## User Roles
+
+FloodLens supports three user roles:
+
+| Role | Permissions |
+|---|---|
+| Administrator | User management and administrative report access |
+| Emergency Responder | Access and manage flood reports |
+| Community Member | Submit and manage personal reports |
+
+## Backend Integration
+
+The frontend communicates with the FloodLens backend through Axios.
+
+Integrated modules include:
+- User authentication.
+- User profile management.
+- Community flood reports.
+- Reports and history.
+- Administrator user management.
+
+The backend uses PostgreSQL for persistent data storage.
 
 ## Installation and Setup
 
 ### Prerequisites
+
 - Node.js
 - npm
+- Git
 - Visual Studio Code
+- PostgreSQL
 
-### Step 1: Clone the Repository
+### 1. Clone the Frontend Repository
 
 ```bash
 git clone https://github.com/eshasaleem09/FloodLens.git
-cd FloodLens/frontend
-npm install
-npm run dev
+cd FloodLens
 ```
 
-### Step 2: Navigate to Frontend
-
-```bash
-cd FloodLens/frontend
-```
-
-### Step 3: Install Dependencies
+### 2. Install Dependencies
 
 ```bash
 npm install
 ```
 
-### Step 4: Start Development Server
+### 3. Configure Backend API
+
+The frontend uses the following default API address:
+
+```text
+http://localhost:5000/api
+```
+
+To configure a different backend URL, create a `.env` file in the frontend root directory:
+
+```env
+VITE_API_URL=http://localhost:5000/api
+```
+
+### 4. Start the Development Server
 
 ```bash
 npm run dev
@@ -105,13 +157,13 @@ Open the local URL provided by Vite in your browser.
 
 ## Production Build
 
-To generate a production build:
+Generate a production build:
 
 ```bash
 npm run build
 ```
 
-To preview the production build:
+Preview the production build:
 
 ```bash
 npm run preview
@@ -120,7 +172,7 @@ npm run preview
 ## Project Structure
 
 ```text
-frontend/
+FloodLens/
 ├── public/
 ├── src/
 │   ├── app/
@@ -135,22 +187,35 @@ frontend/
 │   ├── layout/
 │   ├── pages/
 │   ├── services/
+│   │   └── api.js
 │   ├── utils/
 │   ├── App.jsx
 │   ├── App.css
 │   ├── index.css
 │   └── main.jsx
 ├── package.json
+├── package-lock.json
 └── README.md
-
 ```
 
-## Important Note
+## Related Repository
 
-This frontend currently uses sample data and browser localStorage for demonstration purposes. Live weather feeds, real-time sensor integration, secure backend authentication, and persistent database storage require backend integration.
+**Frontend:**  
+https://github.com/eshasaleem09/FloodLens
+
+**Backend:**  
+https://github.com/eshasaleem09/FloodLens-backend
+
+## Important Notes
+
+- Live sensor feeds and real-time flood monitoring hardware are not currently integrated.
+- Weather and monitoring interfaces may use sample data.
+- Forgot Password functionality is currently a demonstration interface.
+- Notification preferences are managed locally.
+- Backend services require a running PostgreSQL database and configured environment variables.
 
 ## Developer
 
 Developed as part of the U Devs Full Stack Development Internship Program.
 
-**Project:** FloodLens – Urban Flood Monitoring & Community-Based Early Warning System.
+**Project:** FloodLens — Urban Flood Monitoring & Community-Based Early Warning System.
