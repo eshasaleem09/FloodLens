@@ -8,10 +8,12 @@ import {
   EyeOff,
 } from "lucide-react";
 import { Link, useNavigate } from "react-router-dom";
+import api from "../services/api";
 import "./Register.css";
 
 function Register() {
   const [showPassword, setShowPassword] = useState(false);
+  const [loading, setLoading] = useState(false);
   const navigate = useNavigate();
 
   const [form, setForm] = useState({
@@ -19,14 +21,13 @@ function Register() {
     email: "",
     password: "",
     confirmPassword: "",
-    role: "Community Member",
   });
 
   const handleChange = (e) => {
     setForm({ ...form, [e.target.name]: e.target.value });
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
 
     if (form.password.length < 8) {
@@ -39,34 +40,29 @@ function Register() {
       return;
     }
 
-    // Get previously registered users
-    const existingUsers =
-      JSON.parse(localStorage.getItem("floodlens_users")) || [];
+    try {
+      setLoading(true);
 
-    // Check whether email is already registered
-    const userExists = existingUsers.some(
-      (user) => user.email.toLowerCase() === form.email.toLowerCase()
-    );
+      const response = await api.post("/auth/register", {
+        fullName: form.fullName.trim(),
+        email: form.email.trim().toLowerCase(),
+        password: form.password,
+      });
 
-    if (userExists) {
-      alert("This email is already registered. Please sign in.");
-      return;
+      alert(
+        response.data.message ||
+          "Account created successfully! Please sign in."
+      );
+
+      navigate("/login");
+    } catch (error) {
+      alert(
+        error.response?.data?.message ||
+          "Registration failed. Please try again."
+      );
+    } finally {
+      setLoading(false);
     }
-
-    // Create new user
-    const newUser = {
-      fullName: form.fullName,
-      email: form.email,
-      password: form.password,
-      role: form.role,
-    };
-
-    // Save user in localStorage
-    existingUsers.push(newUser);
-    localStorage.setItem("floodlens_users", JSON.stringify(existingUsers));
-
-    alert("Account created successfully! Please sign in.");
-    navigate("/login");
   };
 
   return (
@@ -87,6 +83,7 @@ function Register() {
 
         <form onSubmit={handleSubmit}>
           <label>Full Name</label>
+
           <div className="register-input">
             <User size={18} />
             <input
@@ -100,6 +97,7 @@ function Register() {
           </div>
 
           <label>Email Address</label>
+
           <div className="register-input">
             <Mail size={18} />
             <input
@@ -112,19 +110,8 @@ function Register() {
             />
           </div>
 
-          <label>Account Type</label>
-          <select
-            name="role"
-            value={form.role}
-            onChange={handleChange}
-            className="register-select"
-          >
-            <option>Community Member</option>
-            <option>Emergency Responder</option>
-            <option>Administrator</option>
-          </select>
-
           <label>Password</label>
+
           <div className="register-input">
             <Lock size={18} />
             <input
@@ -136,6 +123,7 @@ function Register() {
               minLength={8}
               required
             />
+
             <button
               type="button"
               className="register-toggle"
@@ -146,6 +134,7 @@ function Register() {
           </div>
 
           <label>Confirm Password</label>
+
           <div className="register-input">
             <Lock size={18} />
             <input
@@ -158,8 +147,12 @@ function Register() {
             />
           </div>
 
-          <button type="submit" className="register-submit">
-            Create Account
+          <button
+            type="submit"
+            className="register-submit"
+            disabled={loading}
+          >
+            {loading ? "Creating Account..." : "Create Account"}
           </button>
         </form>
 

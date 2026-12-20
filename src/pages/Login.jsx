@@ -3,6 +3,7 @@ import { useDispatch } from "react-redux";
 import { useNavigate, Link } from "react-router-dom";
 import { Droplets, Mail, Lock, Eye, EyeOff } from "lucide-react";
 import { loginSuccess } from "../features/auth/authSlice";
+import api from "../services/api";
 import "./Login.css";
 
 function Login() {
@@ -13,8 +14,9 @@ function Login() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
+  const [loading, setLoading] = useState(false);
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     setError("");
 
@@ -28,34 +30,33 @@ function Login() {
       return;
     }
 
-    // Get registered users from localStorage
-    const registeredUsers =
-      JSON.parse(localStorage.getItem("floodlens_users")) || [];
+    try {
+      setLoading(true);
 
-    // Find user by email and password
-    const user = registeredUsers.find(
-      (registeredUser) =>
-        registeredUser.email.toLowerCase() === email.trim().toLowerCase() &&
-        registeredUser.password === password
-    );
+      // Send login request to backend
+      const response = await api.post("/auth/login", {
+        email: email.trim().toLowerCase(),
+        password,
+      });
 
-    if (!user) {
-      setError("Invalid email or password. Please register first.");
-      return;
+      // Store user and JWT token in Redux
+      dispatch(
+        loginSuccess({
+          user: response.data.user,
+          token: response.data.token,
+        })
+      );
+
+      // Navigate to dashboard
+      navigate("/");
+    } catch (err) {
+      setError(
+        err.response?.data?.message ||
+          "Unable to login. Please check your connection."
+      );
+    } finally {
+      setLoading(false);
     }
-
-    // Prepare user information without password
-    const loggedInUser = {
-      fullName: user.fullName,
-      email: user.email,
-      role: user.role,
-    };
-
-    // Save login information in Redux and localStorage
-    dispatch(loginSuccess(loggedInUser));
-
-    // Navigate to dashboard
-    navigate("/");
   };
 
   return (
@@ -116,8 +117,12 @@ function Login() {
             <Link to="/forgot-password">Forgot password?</Link>
           </div>
 
-          <button className="login-submit" type="submit">
-            Sign In
+          <button
+            className="login-submit"
+            type="submit"
+            disabled={loading}
+          >
+            {loading ? "Signing In..." : "Sign In"}
           </button>
         </form>
 

@@ -2,16 +2,24 @@ import { Navigate, Outlet } from "react-router-dom";
 import { useSelector } from "react-redux";
 
 function ProtectedRoute({ allowedRoles }) {
-  const { isAuthenticated, user } = useSelector(
-    (state) => state.auth
-  );
-console.log("Protected Route:", { isAuthenticated, user });
-  // Check whether the user is logged in
+  const {
+    isAuthenticated,
+    isCheckingAuth,
+    user,
+  } = useSelector((state) => state.auth);
+
+  if (isCheckingAuth) {
+    return (
+      <div className="auth-loading">
+        <p>Verifying your session...</p>
+      </div>
+    );
+  }
+
   if (!isAuthenticated) {
     return <Navigate to="/login" replace />;
   }
 
-  // Check whether the user's role is allowed
   if (allowedRoles && !allowedRoles.includes(user?.role)) {
     return <Navigate to="/" replace />;
   }

@@ -1,5 +1,7 @@
 
 import { useDispatch, useSelector } from "react-redux";
+import { useEffect, useState } from "react";
+import api from "./services/api";
 import { useNavigate, Link, NavLink, useLocation } from "react-router-dom";
 import {
   LogOut,
@@ -25,7 +27,7 @@ import WeatherUpdates from "./pages/WeatherUpdates";
 import CommunityReports from "./pages/CommunityReports";
 import ReportsHistory from "./pages/ReportsHistory";
 import Profile from "./pages/Profile";
-
+import UsersManagement from "./pages/UsersManagement";
 import "./App.css";
 
 function App() {
@@ -34,6 +36,23 @@ function App() {
   const location = useLocation();
 
   const user = useSelector((state) => state.auth.user);
+  const [reportCount, setReportCount] = useState(0);
+const [reportsLoading, setReportsLoading] = useState(true);
+
+useEffect(() => {
+  const fetchReportCount = async () => {
+    try {
+      const response = await api.get("/reports");
+      setReportCount(response.data.count ?? response.data.reports?.length ?? 0);
+    } catch (error) {
+      console.error("Dashboard report count error:", error);
+    } finally {
+      setReportsLoading(false);
+    }
+  };
+
+  fetchReportCount();
+}, []);
 
   const userName = user?.fullName || "User";
   const currentHour = new Date().getHours();
@@ -45,7 +64,7 @@ const greeting =
     ? "Good afternoon!"
     : "Good evening!";
   const userRole = user?.role || "Community Member";
-
+const isAdmin = userRole === "Administrator";
   const userInitials = userName
     .split(" ")
     .map((name) => name[0])
@@ -53,10 +72,7 @@ const greeting =
     .slice(0, 2)
     .toUpperCase();
 
-  const canViewReports = [
-    "Administrator",
-    "Emergency Responder",
-  ].includes(userRole);
+  const canViewReports = true;
 
   const handleLogout = () => {
   const confirmLogout = window.confirm(
@@ -112,6 +128,11 @@ const greeting =
       <FileText size={19} /> Reports & History
     </NavLink>
   )}
+  {isAdmin && (
+  <NavLink to="/users">
+    <Users size={19} /> User Management
+  </NavLink>
+)}
 </nav>
 
         <div className="sidebar-bottom">
@@ -163,8 +184,10 @@ const greeting =
     : location.pathname === "/reports"
     ? "Reports & History"
     : location.pathname === "/profile"
-    ? "Profile & Settings"
-    : "Dashboard Overview"}
+? "Profile & Settings"
+: location.pathname === "/users"
+? "User Management"
+: "Dashboard Overview"}
 </h2>s
 
             <p>
@@ -215,8 +238,10 @@ const greeting =
           ) : location.pathname === "/reports" ? (
             <ReportsHistory />
           ) : location.pathname === "/profile" ? (
-            <Profile />
-          ) : (
+  <Profile />
+) : location.pathname === "/users" ? (
+  <UsersManagement />
+) : (
             <>
               {/* Dashboard Heading */}
               <div className="heading-row">
@@ -292,7 +317,7 @@ const greeting =
 
                   <div>
                     <p>Community Reports</p>
-                    <h2>156</h2>
+<h2>{reportsLoading ? "..." : reportCount}</h2>
                   </div>
                 </div>
               </div>
