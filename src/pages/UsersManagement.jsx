@@ -38,8 +38,10 @@ function UsersManagement() {
   }, []);
 
   useEffect(() => {
-    fetchUsers();
-  }, [fetchUsers]);
+  // Start the asynchronous API request when the page loads.
+  // eslint-disable-next-line react-hooks/set-state-in-effect
+  fetchUsers();
+}, [fetchUsers]);
 
   const displayRole = (role) =>
     role === "Admin" ? "Administrator" : role;

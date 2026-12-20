@@ -30,6 +30,8 @@ function CommunityReports() {
     severity: "Medium",
   });
 
+  const [currentTime] = useState(() => Date.now());
+
   // Fetch reports from PostgreSQL
   const fetchReports = useCallback(async () => {
     try {
@@ -42,14 +44,16 @@ function CommunityReports() {
     } catch (error) {
       setError(
         error.response?.data?.message ||
-        "Unable to load community reports."
+          "Unable to load community reports."
       );
     } finally {
       setLoading(false);
     }
   }, []);
 
+  // Load reports when the page opens
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     fetchReports();
   }, [fetchReports]);
 
@@ -57,7 +61,7 @@ function CommunityReports() {
   const formatTime = (date) => {
     if (!date) return "Recently";
 
-    const difference = Date.now() - new Date(date).getTime();
+    const difference = currentTime - new Date(date).getTime();
 
     if (Number.isNaN(difference)) return "Recently";
 
@@ -111,13 +115,14 @@ function CommunityReports() {
       });
 
       setShowForm(false);
+
       setMessage(
         response.data.message || "Report submitted successfully!"
       );
     } catch (error) {
       setError(
         error.response?.data?.message ||
-        "Unable to submit report. Please try again."
+          "Unable to submit report. Please try again."
       );
     } finally {
       setSubmitting(false);
@@ -136,7 +141,6 @@ function CommunityReports() {
 
   return (
     <div className="community-page">
-
       {/* Page Heading */}
       <div className="community-heading">
         <div>
@@ -170,7 +174,6 @@ function CommunityReports() {
 
       {/* Summary Cards */}
       <div className="community-summary">
-
         <div className="community-summary-card">
           <Users size={22} />
           <div>
@@ -194,7 +197,6 @@ function CommunityReports() {
             <span>Verified Reports</span>
           </div>
         </div>
-
       </div>
 
       {/* Submit Report Form */}
@@ -286,20 +288,17 @@ function CommunityReports() {
 
       {/* Reports List */}
       <div className="community-reports-list">
-
         {loading ? (
           <p className="community-empty">
             Loading community reports...
           </p>
         ) : filteredReports.length > 0 ? (
-
           filteredReports.map((report) => (
             <div
               className="community-report-card"
               key={report.id}
             >
               <div className="report-card-main">
-
                 <div>
                   <span
                     className={`severity-badge ${report.severity.toLowerCase()}`}
@@ -312,7 +311,6 @@ function CommunityReports() {
                   <p>{report.description}</p>
 
                   <div className="report-meta">
-
                     <span>
                       <MapPin size={15} />
                       {report.location}
@@ -322,20 +320,19 @@ function CommunityReports() {
                       <Clock size={15} />
                       {formatTime(report.createdAt)}
                     </span>
-
                   </div>
                 </div>
 
                 <span
-                  className={`status-badge ${report.status.toLowerCase().replace(" ", "-")}`}
+                  className={`status-badge ${report.status
+                    .toLowerCase()
+                    .replace(" ", "-")}`}
                 >
                   {report.status}
                 </span>
-
               </div>
             </div>
           ))
-
         ) : (
           <p className="community-empty">
             {search
@@ -343,13 +340,11 @@ function CommunityReports() {
               : "No community reports available yet."}
           </p>
         )}
-
       </div>
 
       <p className="community-note">
         Reports are retrieved directly from the FloodLens database.
       </p>
-
     </div>
   );
 }

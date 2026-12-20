@@ -55,9 +55,11 @@ function ReportsHistory() {
     }
   }, []);
 
-  useEffect(() => {
-    fetchReports();
-  }, [fetchReports]);
+ useEffect(() => {
+  // Start the asynchronous API request when the page loads.
+  // eslint-disable-next-line react-hooks/set-state-in-effect
+  fetchReports();
+}, [fetchReports]);
 
   const formatDate = (date) => {
     if (!date) return "N/A";

@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { useSelector, useDispatch } from "react-redux";
 import {
   User,
@@ -25,11 +25,7 @@ function Profile() {
   const [message, setMessage] = useState("");
   const [loading, setLoading] = useState(false);
 
-  // Keep form values synchronized with Redux user information
-  useEffect(() => {
-    setName(user?.fullName || "");
-    setEmail(user?.email || "");
-  }, [user]);
+  
 
   const handleSave = async (e) => {
     e.preventDefault();

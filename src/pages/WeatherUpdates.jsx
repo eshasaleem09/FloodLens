@@ -5,7 +5,6 @@ import {
   Sun,
   Wind,
   Droplets,
-  Thermometer,
   Search,
   MapPin
 } from "lucide-react";
