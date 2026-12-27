@@ -1,0 +1,1045 @@
+/* =========================================
+   FLOODLENS — EMERGENCY COMMAND CENTRE
+   Dark Professional Design System
+========================================= */
+
+:root {
+  --fl-bg: #0b1120;
+  --fl-sidebar: #101827;
+  --fl-surface: #151f30;
+  --fl-surface-light: #1c293c;
+  --fl-border: #26364b;
+  --fl-text: #edf5ff;
+  --fl-muted: #91a3b9;
+  --fl-cyan: #27d4d0;
+  --fl-teal: #16b8aa;
+  --fl-blue: #429bfa;
+  --fl-coral: #ff6b6b;
+  --fl-amber: #ffbd59;
+  --fl-green: #37c995;
+  --fl-radius: 14px;
+}
+
+/* GLOBAL */
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+  background: var(--fl-bg);
+}
+
+body {
+  font-family: "DM Sans", sans-serif;
+  background: var(--fl-bg) !important;
+  color: var(--fl-text);
+  overflow-x: hidden;
+}
+
+button,
+input,
+textarea,
+select {
+  font-family: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+/* MAIN LAYOUT */
+
+.app {
+  min-height: 100vh;
+  background: var(--fl-bg);
+}
+
+.main {
+  min-width: 0;
+  background: var(--fl-bg);
+}
+
+/* SIDEBAR */
+
+.sidebar {
+  background:
+    linear-gradient(180deg, #111d30 0%, #0c1422 100%);
+  border-right: 1px solid var(--fl-border);
+  color: var(--fl-text);
+  box-shadow: 8px 0 35px rgba(0, 0, 0, 0.15);
+}
+
+.logo {
+  padding-bottom: 35px;
+}
+
+.logo-icon {
+  background: linear-gradient(135deg, #27d4d0, #2589c9);
+  color: #071522;
+  border-radius: 13px;
+  box-shadow: 0 0 22px rgba(39, 212, 208, 0.2);
+}
+
+.logo h2 {
+  color: #f4f9ff;
+  letter-spacing: -0.6px;
+}
+
+.logo span {
+  color: #6f91ad;
+}
+
+.nav-label {
+  color: #68849f;
+}
+
+.sidebar nav {
+  gap: 6px;
+}
+
+.sidebar nav a,
+.sidebar-bottom > a {
+  color: #91a3b9;
+  border-radius: 10px;
+  transition: all 0.2s ease;
+}
+
+.sidebar nav a:hover,
+.sidebar-bottom > a:hover {
+  background: #1c2c40;
+  color: #fff;
+}
+
+.sidebar nav a.active,
+.sidebar-bottom > a.active {
+  background: linear-gradient(
+    100deg,
+    rgba(39, 212, 208, 0.17),
+    rgba(39, 212, 208, 0.05)
+  );
+  color: var(--fl-cyan);
+  border-left: 3px solid var(--fl-cyan);
+  box-shadow: inset 0 0 18px rgba(39, 212, 208, 0.04);
+}
+
+.profile {
+  border-color: var(--fl-border);
+}
+
+.profile strong {
+  color: #f1f7ff;
+}
+
+.profile span {
+  color: var(--fl-muted);
+}
+
+.avatar {
+  background: #173b4b;
+  color: var(--fl-cyan);
+}
+
+.logout-button {
+  background: rgba(255, 107, 107, 0.07);
+  color: #ff8585;
+  border: 1px solid rgba(255, 107, 107, 0.2);
+}
+
+.logout-button:hover {
+  background: var(--fl-coral);
+  border-color: var(--fl-coral);
+  color: #fff;
+}
+
+/* TOPBAR */
+
+.topbar {
+  background: rgba(16, 24, 39, 0.95);
+  border-bottom: 1px solid var(--fl-border);
+  backdrop-filter: blur(15px);
+}
+
+.welcome h2 {
+  color: #f1f7ff;
+  font-size: 19px;
+  font-weight: 700;
+}
+
+.welcome p {
+  color: var(--fl-muted);
+}
+
+.icon-btn {
+  background: var(--fl-surface);
+  color: var(--fl-cyan);
+  border: 1px solid var(--fl-border);
+}
+
+.icon-btn:hover {
+  background: var(--fl-surface-light);
+  color: #fff;
+}
+
+.notification i {
+  background: var(--fl-coral);
+  border-color: var(--fl-sidebar);
+}
+
+/* PAGE CONTENT */
+
+.page-content {
+  background: var(--fl-bg);
+}
+
+.heading-row h1 {
+  color: #f1f7ff;
+  font-size: 27px;
+  letter-spacing: -0.8px;
+}
+
+.heading-row p {
+  color: var(--fl-muted);
+}
+
+.date-btn {
+  background: var(--fl-surface);
+  color: var(--fl-cyan);
+  border: 1px solid var(--fl-border);
+  border-radius: 9px;
+}
+
+/* STATISTICS */
+
+.stats-grid {
+  gap: 17px;
+}
+
+.stat-card {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(
+    145deg,
+    #19263a,
+    #131e2e
+  );
+  border: 1px solid var(--fl-border);
+  border-radius: var(--fl-radius);
+  padding: 23px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+  transition: 0.25s ease;
+}
+
+.stat-card::after {
+  content: "";
+  position: absolute;
+  width: 100px;
+  height: 100px;
+  right: -40px;
+  top: -45px;
+  background: rgba(39, 212, 208, 0.06);
+  border-radius: 50%;
+}
+
+.stat-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(39, 212, 208, 0.4);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+}
+
+.stat-card h2 {
+  color: #f5faff;
+  font-size: 30px;
+}
+
+.stat-card p,
+.stat-top {
+  color: var(--fl-muted);
+}
+
+.stat-card .stat-icon {
+  color: var(--fl-cyan);
+}
+
+.red {
+  color: var(--fl-coral);
+}
+
+.blue {
+  color: var(--fl-blue);
+}
+
+.purple {
+  color: #a98aff;
+}
+
+.green {
+  color: var(--fl-green);
+}
+
+/* CONTENT PANELS */
+
+.content-grid {
+  gap: 20px;
+}
+
+.panel {
+  background: linear-gradient(
+    145deg,
+    #172336,
+    #121d2c
+  );
+  border: 1px solid var(--fl-border);
+  border-radius: var(--fl-radius);
+  padding: 23px;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.16);
+}
+
+.panel-heading h3 {
+  color: #f1f7ff;
+  font-size: 15px;
+}
+
+.panel-heading p {
+  color: var(--fl-muted);
+}
+
+/* BUTTONS */
+
+.view-btn {
+  background: rgba(39, 212, 208, 0.1);
+  color: var(--fl-cyan);
+  border: 1px solid rgba(39, 212, 208, 0.2);
+  border-radius: 8px;
+}
+
+.view-btn:hover {
+  background: var(--fl-teal);
+  color: #071522;
+}
+
+.text-btn {
+  color: var(--fl-cyan);
+}
+
+/* MONITORING MAP */
+
+.map-placeholder {
+  background-color: #17283a;
+  background-image:
+    linear-gradient(
+      35deg,
+      transparent 45%,
+      rgba(39, 212, 208, 0.1) 46%,
+      transparent 49%
+    ),
+    linear-gradient(
+      125deg,
+      transparent 45%,
+      rgba(39, 212, 208, 0.08) 46%,
+      transparent 49%
+    );
+  border: 1px solid #30475d;
+  border-radius: 12px;
+}
+
+.map-placeholder::before,
+.map-placeholder::after {
+  background: rgba(39, 212, 208, 0.12);
+}
+
+.map-message {
+  color: #8baec5;
+}
+
+.map-message h3 {
+  color: #e5f7ff;
+}
+
+.map-message p {
+  color: #8baec5;
+}
+
+.map-marker {
+  border-color: #17283a;
+  box-shadow: 0 0 12px rgba(255, 107, 107, 0.5);
+}
+
+/* FLOOD ALERTS */
+
+.alert-item {
+  border-color: var(--fl-border);
+}
+
+.alert-item strong {
+  color: #edf5ff;
+}
+
+.alert-item p {
+  color: #a0b2c6;
+}
+
+.alert-item small {
+  color: #71869e;
+}
+
+.alert-item:hover {
+  background: rgba(39, 212, 208, 0.04);
+}
+
+.alert-dot.high {
+  background: var(--fl-coral);
+  box-shadow: 0 0 10px rgba(255, 107, 107, 0.5);
+}
+
+.alert-dot.medium {
+  background: var(--fl-amber);
+}
+
+.alert-dot.low {
+  background: var(--fl-green);
+}
+
+.high-text {
+  color: #ff8585;
+  background: rgba(255, 107, 107, 0.12);
+}
+
+.medium-text {
+  color: #ffcb77;
+  background: rgba(255, 189, 89, 0.12);
+}
+
+.low-text {
+  color: #62dfb2;
+  background: rgba(55, 201, 149, 0.12);
+}
+
+/* GENERAL FORM CONTROLS */
+
+input,
+textarea,
+select {
+  background: #111d2c;
+  color: #edf5ff;
+  border: 1px solid var(--fl-border);
+  border-radius: 9px;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: #71869e;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+  outline: none;
+  border-color: var(--fl-cyan);
+  box-shadow: 0 0 0 3px rgba(39, 212, 208, 0.1);
+}
+
+/* SCROLLBAR */
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #344a60 #101827;
+}
+
+*::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+*::-webkit-scrollbar-track {
+  background: #101827;
+}
+
+*::-webkit-scrollbar-thumb {
+  background: #344a60;
+  border-radius: 10px;
+}
+
+*::-webkit-scrollbar-thumb:hover {
+  background: #27bdbb;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 1100px) {
+  .stat-card {
+    padding: 19px;
+  }
+}
+
+@media (max-width: 700px) {
+  .topbar {
+    background: #101827;
+  }
+
+  .heading-row h1 {
+    font-size: 23px;
+  }
+
+  .stat-card {
+    padding: 14px;
+  }
+
+  .panel {
+    padding: 16px;
+  }
+}
+/* =========================================
+   FLOODLENS — NAVIGATION LAYOUT FIX
+   Separated brand, navigation and actions
+========================================= */
+
+/* Main navigation container */
+
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  width: 100%;
+  background: #101827 !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* Two-row navigation structure */
+
+.topbar-main {
+  display: grid !important;
+  grid-template-columns: 1fr auto;
+  grid-template-rows: 65px 52px;
+  align-items: center;
+  gap: 0 25px;
+  max-width: 1800px;
+  min-height: auto;
+  padding: 0 38px;
+  margin: 0 auto;
+}
+
+/* Brand stays on the upper left */
+
+.brand {
+  grid-column: 1;
+  grid-row: 1;
+  justify-self: start;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 190px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: #ffffff;
+}
+
+/* Navigation gets its own complete row */
+
+.nav-links {
+  grid-column: 1 / -1;
+  grid-row: 2;
+  display: flex !important;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 8px;
+  width: 100%;
+  min-width: 0;
+  padding: 0 0 8px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.nav-links::-webkit-scrollbar {
+  display: none;
+}
+
+.nav-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  gap: 8px;
+  padding: 10px 14px;
+  border-radius: 9px;
+  color: #d0c6d7;
+  font-size: 12px;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: 0.2s ease;
+}
+
+.nav-link:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: #ffffff;
+}
+
+.nav-link.active {
+  background: rgba(32, 184, 165, 0.16);
+  color: #ffffff;
+  box-shadow: inset 0 -2px #20b8a5;
+}
+
+.nav-link.active svg {
+  color: #20b8a5;
+}
+
+/* User actions stay on upper right */
+
+.top-actions {
+  grid-column: 2;
+  grid-row: 1;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+/* Profile */
+
+.top-profile {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 5px 9px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.05);
+  color: #ffffff;
+}
+
+.top-profile-info strong {
+  display: block;
+  color: #ffffff;
+  font-size: 11px;
+}
+
+.top-profile-info small {
+  display: block;
+  margin-top: 3px;
+  color: #b7aabd;
+  font-size: 9px;
+}
+
+.avatar {
+  background: #20b8a5;
+  color: #101827;
+}
+
+/* Action buttons */
+
+.top-actions .icon-btn,
+.top-actions .logout-icon {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.07);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.top-actions .icon-btn:hover,
+.top-actions .logout-icon:hover {
+  background: rgba(32, 184, 165, 0.2);
+  color: #20b8a5;
+}
+
+/* Mobile menu hidden on desktop */
+
+.mobile-menu-btn,
+.mobile-nav {
+  display: none;
+}
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 1100px) and (min-width: 701px) {
+  .topbar-main {
+    padding: 0 22px;
+    gap: 0 15px;
+  }
+
+  .nav-links {
+    gap: 4px;
+  }
+
+  .nav-link {
+    padding: 9px 11px;
+    font-size: 11px;
+  }
+
+  .top-actions {
+    gap: 7px;
+  }
+
+  .top-profile-info {
+    display: none;
+  }
+}
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 700px) {
+  .topbar-main {
+    display: flex !important;
+    flex-wrap: nowrap;
+    justify-content: space-between;
+    min-height: 70px;
+    padding: 10px 15px;
+    gap: 10px;
+  }
+
+  .brand {
+    min-width: 0;
+    flex-shrink: 0;
+  }
+
+  .nav-links {
+    display: none !important;
+  }
+
+  .top-actions {
+    display: flex;
+    gap: 7px;
+    margin-left: auto;
+  }
+
+  .top-profile-info,
+  .logout-icon {
+    display: none !important;
+  }
+
+  .top-profile {
+    padding: 0;
+    border: none;
+    background: transparent;
+  }
+
+  .mobile-menu-btn {
+    display: grid !important;
+    place-items: center;
+    width: 38px;
+    height: 38px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 9px;
+    background: rgba(255, 255, 255, 0.08);
+    color: #ffffff;
+  }
+
+  .mobile-nav {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    padding: 12px 16px 18px;
+    background: #101827;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  .mobile-nav.mobile-nav-open {
+    display: flex;
+  }
+
+  .mobile-nav-link {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 14px;
+    border-radius: 9px;
+    color: #d0c6d7;
+    text-decoration: none;
+    font-size: 12px;
+  }
+
+  .mobile-nav-link.active {
+    background: rgba(32, 184, 165, 0.16);
+    color: #ffffff;
+  }
+
+  .mobile-nav-link.active svg {
+    color: #20b8a5;
+  }
+
+  .mobile-logout {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 14px;
+    border: none;
+    border-radius: 9px;
+    background: rgba(255, 128, 111, 0.1);
+    color: #ff9485;
+    font-size: 12px;
+  }
+}
+/* =====================================
+/* =====================================
+   FLOODLENS DARK NAVIGATION
+===================================== */
+
+.topbar,
+.topbar .topbar-main {
+  background: #101827 !important;
+}
+
+.topbar .nav-link,
+.topbar .nav-link:link,
+.topbar .nav-link:visited {
+  color: #edf5ff !important;
+  opacity: 1 !important;
+  font-weight: 600;
+}
+
+.topbar .nav-link svg {
+  color: #91a3b9 !important;
+}
+
+.topbar .nav-link:hover {
+  color: #27d4d0 !important;
+  background: rgba(39, 212, 208, 0.12) !important;
+}
+
+.topbar .nav-link.active {
+  color: #ffffff !important;
+  background: rgba(39, 212, 208, 0.16) !important;
+  box-shadow: inset 0 -3px #27d4d0 !important;
+}
+
+.topbar .nav-link.active svg {
+  color: #27d4d0 !important;
+}
+
+.mobile-nav .mobile-nav-link {
+  color: #edf5ff !important;
+  opacity: 1 !important;
+}
+
+.mobile-nav .mobile-nav-link svg {
+  color: #91a3b9 !important;
+}
+
+.mobile-nav .mobile-nav-link:hover,
+.mobile-nav .mobile-nav-link.active {
+  color: #ffffff !important;
+  background: rgba(39, 212, 208, 0.16) !important;
+}
+
+/* =====================================
+   DARK DASHBOARD AND MONITORING CARDS
+===================================== */
+
+.stat-card,
+.panel,
+.monitor-card,
+.monitor-map-panel,
+.location-panel,
+.location-item {
+  background: #151f30 !important;
+  border: 1px solid #26364b !important;
+  color: #edf5ff !important;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.12);
+}
+
+/* Card headings */
+
+.stat-card h2,
+.stat-card h3,
+.panel h2,
+.panel h3,
+.monitor-card h2,
+.monitor-card h3,
+.monitor-map-panel h2,
+.location-panel h2,
+.location-item h3 {
+  color: #edf5ff !important;
+}
+
+/* Supporting text */
+
+.stat-card p,
+.panel p,
+.monitor-card small,
+.location-item p {
+  color: #91a3b9 !important;
+}
+
+/* Page headings */
+
+.page-topline h1,
+.page-topline h2,
+.heading-row h1,
+.heading-row h2,
+.monitoring-header h1,
+.monitoring-header h2,
+.alerts-heading h1,
+.alerts-heading h2 {
+  color: #edf5ff !important;
+}
+
+/* Page descriptions */
+
+.heading-row p,
+.monitoring-header p,
+.alerts-heading p {
+  color: #91a3b9 !important;
+}
+
+/* Dashboard hero */
+
+.dashboard-hero {
+  background:
+    radial-gradient(
+      circle at 82% 40%,
+      rgba(39, 212, 208, 0.16),
+      transparent 28%
+    ),
+    linear-gradient(110deg, #111d30, #172b40) !important;
+  color: #edf5ff !important;
+}
+
+/* Accent colors */
+
+.stat-card svg,
+.monitor-card svg {
+  color: #27d4d0;
+}
+
+/* Consistent page backgrounds */
+
+.dashboard-page,
+.monitoring-page {
+  background: #0b1120 !important;
+  color: #edf5ff !important;
+}
+/* =====================================
+
+/* =====================================
+   FLOODLENS — CONSISTENT DARK THEME
+===================================== */
+
+:root {
+  --background: #0b1120;
+  --surface: #151f30;
+  --surface-light: #1c293c;
+  --border: #26364b;
+  --text-primary: #edf5ff;
+  --text-secondary: #91a3b9;
+  --accent: #27d4d0;
+}
+
+.dashboard-page,
+.monitoring-page,
+.weather-page,
+.community-page,
+.history-page,
+.users-page {
+  background: var(--background) !important;
+  color: var(--text-primary) !important;
+}
+
+/* Page headings */
+
+.monitoring-header h1,
+.weather-heading h1,
+.community-heading h1,
+.history-heading h1,
+.users-heading h1 {
+  color: var(--text-primary) !important;
+}
+
+.monitoring-header p,
+.weather-heading p,
+.community-heading p,
+.history-heading p,
+.users-heading p {
+  color: var(--text-secondary) !important;
+}
+
+/* Dark cards */
+
+.weather-card,
+.community-summary-card,
+.history-stat,
+.users-stat-card,
+.users-panel {
+  background: var(--surface) !important;
+  border: 1px solid var(--border) !important;
+  color: var(--text-primary) !important;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.12);
+}
+
+/* Card headings and values */
+
+.weather-card h2,
+.weather-card h3,
+.weather-temperature,
+.community-summary-card strong,
+.community-list-header h2,
+.history-stat strong,
+.history-toolbar h2,
+.users-stat-card h2 {
+  color: var(--text-primary) !important;
+}
+
+/* Supporting text */
+
+.weather-card p,
+.weather-card small,
+.community-summary-card span,
+.community-list-header p,
+.history-stat span,
+.users-stat-card p {
+  color: var(--text-secondary) !important;
+}
+
+/* Inputs */
+
+.weather-search,
+.community-search,
+.history-search,
+.history-controls select,
+.users-toolbar input,
+.users-toolbar select {
+  background: var(--surface-light) !important;
+  border: 1px solid var(--border) !important;
+  color: var(--text-primary) !important;
+}
+
+.weather-search input,
+.community-search input,
+.history-search input,
+.users-toolbar input {
+  color: var(--text-primary) !important;
+}
+
+.weather-search input::placeholder,
+.community-search input::placeholder,
+.history-search input::placeholder,
+.users-toolbar input::placeholder {
+  color: var(--text-secondary) !important;
+}
+
+/* Accent consistency */
+
+.weather-icon,
+.community-summary-card > svg,
+.history-stat > svg {
+  color: var(--accent) !important;
+}
+
+/* Preserve Flood Alerts styling */
+.flood-alerts-page {
+  color: var(--text-primary);
+}

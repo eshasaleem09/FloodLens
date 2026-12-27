@@ -1,5 +1,10 @@
+/* =====================================
+   COMMUNITY REPORTS — DARK THEME
+===================================== */
+
 .community-page {
   padding: 10px 0;
+  color: #edf5ff;
 }
 
 .community-heading,
@@ -13,32 +18,36 @@
 
 .community-heading h1 {
   font-size: 25px;
-  color: #30383d;
+  color: #edf5ff;
   margin-bottom: 7px;
 }
 
 .community-heading p {
   font-size: 14px;
-  color: #858b91;
+  color: #91a3b9;
 }
+
+/* BUTTON */
 
 .report-button {
   display: flex;
   align-items: center;
   gap: 8px;
   padding: 12px 18px;
-  background: #d98270;
-  color: white;
+  background: #16b8aa;
+  color: #071722;
   border: none;
   border-radius: 9px;
-  font-weight: 600;
+  font-weight: 700;
   cursor: pointer;
   transition: 0.2s;
 }
 
 .report-button:hover {
-  background: #c96f60;
+  background: #27d4d0;
 }
+
+/* SUMMARY CARDS */
 
 .community-summary {
   display: grid;
@@ -51,15 +60,15 @@
   display: flex;
   align-items: center;
   gap: 16px;
-  background: white;
-  border: 1px solid #eceeef;
+  background: #151f30;
+  border: 1px solid #26364b;
   border-radius: 13px;
   padding: 22px;
 }
 
 .community-summary-card > svg {
-  color: #d98270;
-  background: #fff2ed;
+  color: #27d4d0;
+  background: rgba(39, 212, 208, 0.1);
   padding: 10px;
   box-sizing: content-box;
   border-radius: 11px;
@@ -72,21 +81,23 @@
 }
 
 .community-summary-card strong {
-  color: #30383d;
+  color: #edf5ff;
   font-size: 23px;
 }
 
 .community-summary-card span {
-  color: #858b91;
+  color: #91a3b9;
   font-size: 13px;
 }
+
+/* REPORT LIST HEADER */
 
 .community-list-header {
   margin-bottom: 18px;
 }
 
 .community-list-header h2 {
-  color: #30383d;
+  color: #edf5ff;
   font-size: 18px;
 }
 
@@ -96,10 +107,10 @@
   gap: 10px;
   width: 280px;
   padding: 11px 14px;
-  background: white;
-  border: 1px solid #e7e9eb;
+  background: #1c293c;
+  border: 1px solid #26364b;
   border-radius: 9px;
-  color: #858b91;
+  color: #27d4d0;
 }
 
 .community-search input {
@@ -107,8 +118,15 @@
   border: none;
   outline: none;
   background: transparent;
+  color: #edf5ff;
   font-size: 13px;
 }
+
+.community-search input::placeholder {
+  color: #91a3b9;
+}
+
+/* REPORT CARDS */
 
 .community-reports-list {
   display: flex;
@@ -117,11 +135,15 @@
 }
 
 .community-report-card {
-  background: white;
-  border: 1px solid #eceeef;
+  background: #151f30;
+  border: 1px solid #26364b;
   border-radius: 13px;
   padding: 22px;
-  box-shadow: 0 4px 15px rgba(30, 40, 45, 0.03);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+}
+
+.community-report-card:hover {
+  border-color: rgba(39, 212, 208, 0.4);
 }
 
 .report-card-main {
@@ -133,16 +155,18 @@
 
 .report-card-main h3 {
   margin: 12px 0 8px;
-  color: #30383d;
+  color: #edf5ff;
   font-size: 16px;
 }
 
 .report-card-main p {
-  color: #858b91;
+  color: #a4b5c9;
   font-size: 13px;
   line-height: 1.6;
   margin-bottom: 15px;
 }
+
+/* SEVERITY AND STATUS BADGES */
 
 .severity-badge,
 .status-badge {
@@ -155,34 +179,36 @@
 }
 
 .severity-badge.high {
-  color: #c65c50;
-  background: #fff0ed;
+  color: #ff9292;
+  background: rgba(255, 107, 107, 0.13);
 }
 
 .severity-badge.critical {
-  color: #a52e2e;
-  background: #ffe5e5;
+  color: #ff7777;
+  background: rgba(255, 75, 75, 0.17);
 }
 
 .severity-badge.medium {
-  color: #a8782d;
-  background: #fff5df;
+  color: #ffcb77;
+  background: rgba(255, 189, 89, 0.13);
 }
 
 .status-badge.under-review {
-  color: #a8782d;
-  background: #fff5df;
+  color: #ffcb77;
+  background: rgba(255, 189, 89, 0.13);
 }
 
 .status-badge.verified {
-  color: #43866a;
-  background: #eaf6ef;
+  color: #62dfb2;
+  background: rgba(55, 201, 149, 0.13);
 }
 
 .status-badge.resolved {
-  color: #557b9b;
-  background: #edf4fa;
+  color: #83c4ff;
+  background: rgba(66, 155, 250, 0.13);
 }
+
+/* REPORT METADATA */
 
 .report-meta {
   display: flex;
@@ -194,22 +220,86 @@
   display: flex;
   align-items: center;
   gap: 6px;
-  color: #92999e;
+  color: #91a3b9;
   font-size: 12px;
 }
 
+/* EMPTY STATE AND NOTE */
+
 .community-empty {
   padding: 25px;
-  color: #858b91;
-  background: white;
+  color: #91a3b9;
+  background: #151f30;
+  border: 1px solid #26364b;
   border-radius: 10px;
 }
 
 .community-note {
   margin-top: 20px;
-  color: #92999e;
+  color: #91a3b9;
   font-size: 12px;
 }
+
+/* SUBMISSION FORM */
+
+.community-submit-form {
+  background: #151f30;
+  border: 1px solid #26364b;
+  border-radius: 13px;
+  padding: 24px;
+  margin-bottom: 25px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+}
+
+.community-submit-form h2 {
+  font-size: 18px;
+  color: #edf5ff;
+  margin-bottom: 5px;
+}
+
+.community-submit-form input,
+.community-submit-form textarea,
+.community-submit-form select {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid #30445b;
+  border-radius: 9px;
+  outline: none;
+  background: #1c293c;
+  color: #edf5ff;
+  font-size: 13px;
+  font-family: inherit;
+}
+
+.community-submit-form input::placeholder,
+.community-submit-form textarea::placeholder {
+  color: #91a3b9;
+}
+
+.community-submit-form input:focus,
+.community-submit-form textarea:focus,
+.community-submit-form select:focus {
+  border-color: #27d4d0;
+}
+
+.community-submit-form select option {
+  background: #151f30;
+  color: #edf5ff;
+}
+
+.community-submit-form textarea {
+  min-height: 110px;
+  resize: vertical;
+}
+
+.community-submit-form button {
+  align-self: flex-start;
+}
+
+/* RESPONSIVE */
 
 @media (max-width: 750px) {
   .community-summary {
@@ -229,50 +319,4 @@
   .report-card-main {
     flex-direction: column;
   }
-}
-.community-submit-form {
-  background: white;
-  border: 1px solid #eceeef;
-  border-radius: 13px;
-  padding: 24px;
-  margin-bottom: 25px;
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-  box-shadow: 0 4px 15px rgba(30, 40, 45, 0.04);
-}
-
-.community-submit-form h2 {
-  font-size: 18px;
-  color: #30383d;
-  margin-bottom: 5px;
-}
-
-.community-submit-form input,
-.community-submit-form textarea,
-.community-submit-form select {
-  width: 100%;
-  padding: 12px 14px;
-  border: 1px solid #e7e9eb;
-  border-radius: 9px;
-  outline: none;
-  background: #fff;
-  color: #30383d;
-  font-size: 13px;
-  font-family: inherit;
-}
-
-.community-submit-form input:focus,
-.community-submit-form textarea:focus,
-.community-submit-form select:focus {
-  border-color: #d98270;
-}
-
-.community-submit-form textarea {
-  min-height: 110px;
-  resize: vertical;
-}
-
-.community-submit-form button {
-  align-self: flex-start;
 }

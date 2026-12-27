@@ -1,7 +1,7 @@
 :root {
   font-family: 'DM Sans', sans-serif;
-  color: #29313b;
-  background: #f7f6f3;
+  color: #edf5ff;
+  background: #0b1120;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
@@ -23,9 +23,13 @@ body,
 
 body {
   min-height: 100vh;
+  color: #edf5ff;
+  background: #0b1120;
 }
 
 button,
-input {
+input,
+textarea,
+select {
   font: inherit;
 }

@@ -1,5 +1,6 @@
 .history-page {
   padding: 10px 0;
+  color: #edf5ff;
 }
 
 .history-heading,
@@ -17,13 +18,13 @@
 
 .history-heading h1 {
   font-size: 25px;
-  color: #30383d;
+  color: #edf5ff;
   margin-bottom: 7px;
 }
 
 .history-heading p {
   font-size: 14px;
-  color: #858b91;
+  color: #91a3b9;
 }
 
 .history-download {
@@ -31,16 +32,17 @@
   align-items: center;
   gap: 8px;
   padding: 12px 17px;
-  background: #d98270;
-  color: white;
+  background: #16b8aa;
+  color: #071923;
   border: none;
   border-radius: 9px;
   cursor: pointer;
   font-weight: 600;
+  transition: background 0.2s ease;
 }
 
 .history-download:hover {
-  background: #c96f60;
+  background: #27d4d0;
 }
 
 .history-stats {
@@ -54,15 +56,15 @@
   display: flex;
   align-items: center;
   gap: 15px;
-  background: white;
-  border: 1px solid #eceeef;
+  background: #151f30;
+  border: 1px solid #26364b;
   border-radius: 13px;
   padding: 21px;
 }
 
 .history-stat > svg {
-  color: #d98270;
-  background: #fff2ed;
+  color: #27d4d0;
+  background: #193744;
   padding: 10px;
   box-sizing: content-box;
   border-radius: 10px;
@@ -75,12 +77,12 @@
 }
 
 .history-stat strong {
-  color: #30383d;
+  color: #edf5ff;
   font-size: 22px;
 }
 
 .history-stat span {
-  color: #858b91;
+  color: #91a3b9;
   font-size: 13px;
 }
 
@@ -89,7 +91,7 @@
 }
 
 .history-toolbar h2 {
-  color: #30383d;
+  color: #edf5ff;
   font-size: 18px;
 }
 
@@ -98,34 +100,45 @@
   align-items: center;
   gap: 9px;
   padding: 10px 13px;
-  background: white;
-  border: 1px solid #e7e9eb;
+  background: #1c293c;
+  border: 1px solid #26364b;
   border-radius: 9px;
-  color: #858b91;
+  color: #91a3b9;
 }
 
 .history-search input {
   border: none;
   outline: none;
   background: transparent;
+  color: #edf5ff;
   font-size: 13px;
   width: 180px;
 }
 
+.history-search input::placeholder {
+  color: #8295ad;
+}
+
 .history-controls select {
   padding: 11px 13px;
-  border: 1px solid #e7e9eb;
+  border: 1px solid #26364b;
   border-radius: 9px;
-  background: white;
-  color: #555d62;
+  background: #1c293c;
+  color: #edf5ff;
   outline: none;
+  cursor: pointer;
+}
+
+.history-controls select option {
+  background: #151f30;
+  color: #edf5ff;
 }
 
 .history-table-wrapper {
   width: 100%;
   overflow-x: auto;
-  background: white;
-  border: 1px solid #eceeef;
+  background: #151f30;
+  border: 1px solid #26364b;
   border-radius: 13px;
 }
 
@@ -138,16 +151,16 @@
 
 .history-table th {
   padding: 17px;
-  background: #fafafa;
-  color: #858b91;
+  background: #1c293c;
+  color: #a4b5c9;
   font-size: 12px;
   font-weight: 600;
 }
 
 .history-table td {
   padding: 18px 17px;
-  border-top: 1px solid #f0f1f2;
-  color: #555d62;
+  border-top: 1px solid #26364b;
+  color: #c5d2e1;
   font-size: 13px;
 }
 
@@ -157,7 +170,7 @@
 
 .history-table td:nth-child(2) svg {
   vertical-align: middle;
-  color: #d98270;
+  color: #27d4d0;
 }
 
 .history-severity,
@@ -171,44 +184,44 @@
 }
 
 .history-severity.critical {
-  color: #a52e2e;
-  background: #ffe5e5;
+  color: #ff8585;
+  background: #48252e;
 }
 
 .history-severity.high {
-  color: #c65c50;
-  background: #fff0ed;
+  color: #ff9b8f;
+  background: #452b30;
 }
 
 .history-severity.medium {
-  color: #a8782d;
-  background: #fff5df;
+  color: #ffca75;
+  background: #443821;
 }
 
 .history-status.verified {
-  color: #43866a;
-  background: #eaf6ef;
+  color: #65d9a9;
+  background: #193b35;
 }
 
 .history-status.resolved {
-  color: #557b9b;
-  background: #edf4fa;
+  color: #8bc5f5;
+  background: #20394e;
 }
 
 .history-status.under-review {
-  color: #a8782d;
-  background: #fff5df;
+  color: #ffca75;
+  background: #443821;
 }
 
 .history-empty {
   text-align: center;
   padding: 30px !important;
-  color: #858b91 !important;
+  color: #91a3b9 !important;
 }
 
 .history-note {
   margin-top: 18px;
-  color: #92999e;
+  color: #91a3b9;
   font-size: 12px;
 }
 

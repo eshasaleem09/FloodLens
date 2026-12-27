@@ -1,5 +1,6 @@
 .users-page {
   width: 100%;
+  color: #edf5ff;
   animation: usersFadeIn 0.3s ease;
 }
 
@@ -24,12 +25,12 @@
 
 .users-heading h1 {
   font-size: 25px;
-  color: #29313b;
+  color: #edf5ff;
   font-weight: 800;
 }
 
 .users-heading p {
-  color: #92969e;
+  color: #91a3b9;
   font-size: 13px;
   margin-top: 6px;
 }
@@ -39,16 +40,18 @@
   align-items: center;
   gap: 8px;
   padding: 11px 17px;
+  border: none;
   border-radius: 9px;
-  background: #c8755c;
-  color: white;
+  background: #16b8aa;
+  color: #071923;
   font-size: 13px;
   font-weight: 600;
+  cursor: pointer;
   transition: 0.2s;
 }
 
 .users-refresh:hover {
-  background: #b7654d;
+  background: #27d4d0;
   transform: translateY(-2px);
 }
 
@@ -60,14 +63,14 @@
 }
 
 .users-stat-card {
-  background: #fff;
-  border: 1px solid #eeece8;
+  background: #151f30;
+  border: 1px solid #26364b;
   border-radius: 13px;
   padding: 20px;
   display: flex;
   align-items: center;
   gap: 15px;
-  box-shadow: 0 3px 12px rgba(30, 35, 45, 0.025);
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.12);
 }
 
 .users-stat-icon {
@@ -75,45 +78,45 @@
   height: 45px;
   min-width: 45px;
   border-radius: 12px;
-  background: #f8e9e4;
-  color: #c8755c;
+  background: #193744;
+  color: #27d4d0;
   display: grid;
   place-items: center;
 }
 
 .users-stat-icon.active {
-  background: #e8f3ed;
-  color: #56856a;
+  background: #193b35;
+  color: #65d9a9;
 }
 
 .users-stat-icon.inactive {
-  background: #f7e9e7;
-  color: #bd665b;
+  background: #452b30;
+  color: #ff8585;
 }
 
 .users-stat-icon.admin {
-  background: #eeeaf6;
-  color: #77649c;
+  background: #30304d;
+  color: #b5a5f5;
 }
 
 .users-stat-card p {
-  color: #92969e;
+  color: #91a3b9;
   font-size: 12px;
   margin-bottom: 5px;
 }
 
 .users-stat-card h2 {
-  color: #29313b;
+  color: #edf5ff;
   font-size: 23px;
   font-weight: 800;
 }
 
 .users-panel {
-  background: #fff;
-  border: 1px solid #eeece8;
+  background: #151f30;
+  border: 1px solid #26364b;
   border-radius: 14px;
   overflow: hidden;
-  box-shadow: 0 3px 12px rgba(30, 35, 45, 0.025);
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.12);
 }
 
 .users-toolbar {
@@ -122,17 +125,17 @@
   align-items: center;
   justify-content: space-between;
   gap: 20px;
-  border-bottom: 1px solid #f0efec;
+  border-bottom: 1px solid #26364b;
 }
 
 .users-toolbar h3 {
   font-size: 16px;
   font-weight: 800;
-  color: #29313b;
+  color: #edf5ff;
 }
 
 .users-toolbar p {
-  color: #999da4;
+  color: #91a3b9;
   font-size: 12px;
   margin-top: 5px;
 }
@@ -148,9 +151,10 @@
   align-items: center;
   gap: 9px;
   padding: 10px 13px;
-  border: 1px solid #e9e8e4;
+  border: 1px solid #26364b;
   border-radius: 8px;
-  color: #92969e;
+  background: #1c293c;
+  color: #91a3b9;
   width: 220px;
 }
 
@@ -161,24 +165,29 @@
   min-width: 0;
   font-family: inherit;
   font-size: 12px;
-  color: #29313b;
+  color: #edf5ff;
   background: transparent;
 }
 
 .users-search input::placeholder {
-  color: #a6a8ad;
+  color: #8295ad;
 }
 
 .users-filters select {
   padding: 10px 12px;
-  border: 1px solid #e9e8e4;
+  border: 1px solid #26364b;
   border-radius: 8px;
-  background: #fff;
-  color: #555c66;
+  background: #1c293c;
+  color: #edf5ff;
   font-family: inherit;
   font-size: 12px;
   outline: none;
   cursor: pointer;
+}
+
+.users-filters select option {
+  background: #151f30;
+  color: #edf5ff;
 }
 
 .users-table-wrapper {
@@ -194,12 +203,12 @@
 }
 
 .users-table thead {
-  background: #faf9f7;
+  background: #1c293c;
 }
 
 .users-table th {
   padding: 15px 20px;
-  color: #92969e;
+  color: #a4b5c9;
   font-size: 11px;
   font-weight: 700;
   text-transform: uppercase;
@@ -208,13 +217,13 @@
 
 .users-table td {
   padding: 16px 20px;
-  border-bottom: 1px solid #f2f1ee;
-  color: #606772;
+  border-bottom: 1px solid #26364b;
+  color: #c5d2e1;
   font-size: 12px;
 }
 
 .users-table tbody tr:hover {
-  background: #fdfcfa;
+  background: #1a293d;
 }
 
 .users-identity {
@@ -230,22 +239,22 @@
   border-radius: 11px;
   display: grid;
   place-items: center;
-  background: #f8e9e4;
-  color: #b96e56;
+  background: #193744;
+  color: #27d4d0;
   font-size: 12px;
   font-weight: 800;
 }
 
 .users-identity strong {
   display: block;
-  color: #303743;
+  color: #edf5ff;
   font-size: 12px;
   font-weight: 700;
 }
 
 .users-identity span {
   display: block;
-  color: #a0a3a9;
+  color: #91a3b9;
   font-size: 11px;
   margin-top: 4px;
 }
@@ -261,28 +270,28 @@
 }
 
 .role-admin {
-  background: #eeeaf6;
-  color: #77649c;
+  background: #30304d;
+  color: #c1b4ff;
 }
 
 .role-responder {
-  background: #f8e9e4;
-  color: #b96e56;
+  background: #452b30;
+  color: #ffab9e;
 }
 
 .role-member {
-  background: #edf0f2;
-  color: #68717c;
+  background: #26364b;
+  color: #b3c5d9;
 }
 
 .status-active {
-  background: #e8f3ed;
-  color: #56856a;
+  background: #193b35;
+  color: #65d9a9;
 }
 
 .status-inactive {
-  background: #f7e9e7;
-  color: #bd665b;
+  background: #452b30;
+  color: #ff8585;
 }
 
 .users-actions {
@@ -294,52 +303,54 @@
 .user-action {
   width: 31px;
   height: 31px;
+  border: none;
   border-radius: 8px;
   display: grid;
   place-items: center;
+  cursor: pointer;
   transition: 0.2s;
 }
 
 .user-action.edit {
-  background: #f8e9e4;
-  color: #b96e56;
+  background: #193744;
+  color: #27d4d0;
 }
 
 .user-action.status {
-  background: #edf0f2;
-  color: #68717c;
+  background: #26364b;
+  color: #b3c5d9;
 }
 
 .user-action.delete {
-  background: #f7e9e7;
-  color: #bd665b;
+  background: #452b30;
+  color: #ff8585;
 }
 
 .user-action:hover {
   transform: translateY(-2px);
-  filter: brightness(0.96);
+  filter: brightness(1.15);
 }
 
 .protected-user {
   display: flex;
   align-items: center;
   gap: 5px;
-  color: #8b82a2;
+  color: #b5a5f5;
   font-size: 11px;
   font-weight: 600;
 }
 
 .users-footer {
   padding: 15px 20px;
-  color: #999da4;
+  color: #91a3b9;
   font-size: 11px;
-  background: #fdfcfb;
+  background: #1c293c;
 }
 
 .users-empty {
   padding: 45px 20px;
   text-align: center;
-  color: #92969e;
+  color: #91a3b9;
   font-size: 13px;
 }
 
@@ -352,13 +363,13 @@
 }
 
 .users-message {
-  color: #56856a;
-  background: #e8f3ed;
+  color: #65d9a9;
+  background: #193b35;
 }
 
 .users-error {
-  color: #bd665b;
-  background: #f7e9e7;
+  color: #ff8585;
+  background: #452b30;
 }
 
 @media (max-width: 1100px) {
