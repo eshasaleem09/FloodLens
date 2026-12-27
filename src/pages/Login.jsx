@@ -1,7 +1,17 @@
 import { useState } from "react";
 import { useDispatch } from "react-redux";
 import { useNavigate, Link } from "react-router-dom";
-import { Droplets, Mail, Lock, Eye, EyeOff } from "lucide-react";
+import {
+  Droplets,
+  Mail,
+  Lock,
+  Eye,
+  EyeOff,
+  ShieldCheck,
+  Activity,
+  ArrowRight,
+  Waves,
+} from "lucide-react";
 import { loginSuccess } from "../features/auth/authSlice";
 import api from "../services/api";
 import "./Login.css";
@@ -33,13 +43,11 @@ function Login() {
     try {
       setLoading(true);
 
-      // Send login request to backend
       const response = await api.post("/auth/login", {
         email: email.trim().toLowerCase(),
         password,
       });
 
-      // Store user and JWT token in Redux
       dispatch(
         loginSuccess({
           user: response.data.user,
@@ -47,7 +55,6 @@ function Login() {
         })
       );
 
-      // Navigate to dashboard
       navigate("/");
     } catch (err) {
       setError(
@@ -61,79 +68,164 @@ function Login() {
 
   return (
     <div className="login-page">
-      <div className="login-brand">
-        <div className="login-logo">
-          <Droplets size={30} />
-        </div>
-        <h1>FloodLens</h1>
-        <p>SMART FLOOD MONITORING</p>
-      </div>
-
-      <div className="login-card">
-        <h2>Welcome back</h2>
-        <p className="login-subtitle">
-          Sign in to access your monitoring dashboard.
-        </p>
-
-        <form onSubmit={handleSubmit}>
-          <label>Email Address</label>
-
-          <div className="login-input">
-            <Mail size={18} />
-            <input
-              type="email"
-              placeholder="Enter your email"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              required
-            />
+      <section className="login-visual">
+        <div className="visual-brand">
+          <div className="visual-logo">
+            <Droplets size={25} />
           </div>
 
-          <label>Password</label>
+          <span>FloodLens</span>
+        </div>
 
-          <div className="login-input">
-            <Lock size={18} />
-            <input
-              type={showPassword ? "text" : "password"}
-              placeholder="Enter your password"
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              minLength={8}
-              required
-            />
+        <div className="visual-content">
+          <span className="visual-label">
+            <Activity size={14} />
+            SMART FLOOD MONITORING
+          </span>
+
+          <h1>
+            Stay informed.
+            <br />
+            <span>Stay prepared.</span>
+          </h1>
+
+          <p>
+            Bringing communities and emergency responders together
+            through smarter flood monitoring and reporting.
+          </p>
+
+          <div className="visual-feature">
+            <div className="feature-icon">
+              <ShieldCheck size={21} />
+            </div>
+
+            <div>
+              <strong>Community Protection</strong>
+              <span>Better awareness. Safer communities.</span>
+            </div>
+          </div>
+        </div>
+
+        <div className="visual-decoration">
+          <div className="visual-circle circle-one"></div>
+          <div className="visual-circle circle-two"></div>
+          <div className="visual-circle circle-three"></div>
+
+          <Waves className="visual-waves" size={115} />
+        </div>
+
+        <div className="visual-bottom">
+          <span>MONITOR</span>
+          <span className="visual-dot"></span>
+          <span>REPORT</span>
+          <span className="visual-dot"></span>
+          <span>PROTECT</span>
+        </div>
+      </section>
+
+      <section className="login-form-section">
+        <div className="login-form-wrapper">
+          <div className="mobile-login-brand">
+            <Droplets size={25} />
+            <span>FloodLens</span>
+          </div>
+
+          <div className="login-heading">
+            <span className="login-welcome">WELCOME BACK</span>
+            <h2>Sign in to your account</h2>
+            <p>
+              Enter your details to access your FloodLens dashboard.
+            </p>
+          </div>
+
+          <form onSubmit={handleSubmit}>
+            <div className="login-field">
+              <label htmlFor="email">Email Address</label>
+
+              <div className="login-input">
+                <Mail size={18} />
+
+                <input
+                  id="email"
+                  type="email"
+                  placeholder="name@example.com"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  required
+                />
+              </div>
+            </div>
+
+            <div className="login-field">
+              <label htmlFor="password">Password</label>
+
+              <div className="login-input">
+                <Lock size={18} />
+
+                <input
+                  id="password"
+                  type={showPassword ? "text" : "password"}
+                  placeholder="Enter your password"
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  minLength={8}
+                  required
+                />
+
+                <button
+                  type="button"
+                  className="password-toggle"
+                  onClick={() => setShowPassword(!showPassword)}
+                  aria-label={
+                    showPassword ? "Hide password" : "Show password"
+                  }
+                >
+                  {showPassword ? (
+                    <EyeOff size={18} />
+                  ) : (
+                    <Eye size={18} />
+                  )}
+                </button>
+              </div>
+            </div>
+
+            {error && <p className="login-error">{error}</p>}
+
+            <div className="forgot-password">
+              <Link to="/forgot-password">Forgot password?</Link>
+            </div>
 
             <button
-              type="button"
-              className="password-toggle"
-              onClick={() => setShowPassword(!showPassword)}
+              className="login-submit"
+              type="submit"
+              disabled={loading}
             >
-              {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
+              {loading ? "Signing In..." : "Sign In"}
+              {!loading && <ArrowRight size={18} />}
             </button>
+          </form>
+
+          <div className="login-divider">
+            <span></span>
+            <span>NEW TO FLOODLENS?</span>
+            <span></span>
           </div>
 
-          {error && <p className="login-error">{error}</p>}
+          <p className="login-footer">
+            Don't have an account?{" "}
+            <Link to="/register">Create account</Link>
+          </p>
 
-          <div className="forgot-password">
-            <Link to="/forgot-password">Forgot password?</Link>
+          <div className="login-security">
+            <ShieldCheck size={16} />
+            <span>Your account is protected with secure authentication.</span>
           </div>
+        </div>
 
-          <button
-            className="login-submit"
-            type="submit"
-            disabled={loading}
-          >
-            {loading ? "Signing In..." : "Sign In"}
-          </button>
-        </form>
-
-        <p className="login-footer">
-          Don't have an account? <Link to="/register">Create account</Link>
+        <p className="login-copyright">
+          © 2026 FloodLens. Smart monitoring for safer communities.
         </p>
-      </div>
-
-      <p className="login-copyright">
-        © 2026 FloodLens. Smart monitoring for safer communities.
-      </p>
+      </section>
     </div>
   );
 }
